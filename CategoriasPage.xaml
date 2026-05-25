@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ejercicio_MaestroDetalle.CategoriasPage"
+             Title="Mis Categorías">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Entry x:Name="NombreCategoriaEntry" Placeholder="Escribe una nueva categoría..." />
+        <Button Text="Agregar Categoría" Clicked="OnAgregarClicked" />
+
+        <ListView x:Name="CategoriasListView" ItemTapped="OnCategoriaTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Nombre}" Detail="Toca para ver o agregar productos" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>

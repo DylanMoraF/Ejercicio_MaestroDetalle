@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ejercicio_MaestroDetalle.ProductosPage"
+             Title="Productos">
+
+    <StackLayout Padding="20" Spacing="10">
+        <Label x:Name="CategoriaTituloLabel" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        <Entry x:Name="NombreProductoEntry" Placeholder="Nombre del producto" />
+        <Entry x:Name="PrecioEntry" Placeholder="Precio" Keyboard="Numeric" />
+        <Entry x:Name="StockEntry" Placeholder="Stock (Cantidad)" Keyboard="Numeric" />
+
+        <Button x:Name="GuardarBtn" Text="Guardar Producto" Clicked="OnGuardarClicked" />
+        <Button x:Name="CancelarEdicionBtn" Text="Cancelar" Clicked="OnCancelarClicked" IsVisible="False" BackgroundColor="Gray" />
+
+        <Label Text="Manten presionado un producto para eliminarlo" FontSize="12" TextColor="Gray" HorizontalOptions="Center" Margin="0,10,0,0"/>
+
+        <ListView x:Name="ProductosListView" ItemTapped="OnProductoTapped" HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Eliminar" IsDestructive="True" Clicked="OnEliminarClicked" CommandParameter="{Binding .}" />
+                        </ViewCell.ContextActions>
+
+                        <StackLayout Padding="10">
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                            <StackLayout Orientation="Horizontal" Spacing="10">
+                                <Label Text="{Binding Precio, StringFormat='Precio: ${0:F2}'}" TextColor="Green" />
+                                <Label Text="{Binding Stock, StringFormat='Stock: {0}'}" TextColor="DarkBlue" />
+                            </StackLayout>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>
